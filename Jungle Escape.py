@@ -315,13 +315,14 @@ def on_mouse_move(pos):
     else:
         start_button.image = start_images[0]
 
-
+pressing_start = False
 
 def on_mouse_down(pos, button):
-    global sound_active
+    global sound_active, pressing_start
     if button == mouse.LEFT:
         if start_button.collidepoint(pos) and tela == 0:
             sounds.tap.play()
+            pressing_start = True
             start_button.image = start_images[2]
         if toggle_sound_button.collidepoint(pos):
             sound_active = not sound_active
@@ -336,10 +337,12 @@ def on_mouse_down(pos, button):
 
 
 def on_mouse_up(pos, button):
+    global pressing_start
     if button == mouse.LEFT:
-        if start_button.collidepoint(pos) and tela == 0:
+        if start_button.collidepoint(pos) and tela == 0 and pressing_start:
             start_game()
             start_button.image = start_images[0]
+        pressing_start = False
 
 
 def toggle_sound(on_off):
@@ -389,6 +392,9 @@ def player_win():
     music.stop()
     music.play("win")
     clock.schedule_unique(restart_game, 5)
+    p.move["left"] = False
+    p.move["right"] = False
+
 
 
 def restart_game():
