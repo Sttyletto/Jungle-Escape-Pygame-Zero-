@@ -337,7 +337,7 @@ def on_mouse_down(pos, button):
 
 def on_mouse_up(pos, button):
     if button == mouse.LEFT:
-        if start_button.collidepoint(pos):
+        if start_button.collidepoint(pos) and tela == 0:
             start_game()
             start_button.image = start_images[0]
 
@@ -356,6 +356,9 @@ def toggle_sound(on_off):
 
 def start_game():
     global tela
+    p.x = PLAYER_X
+    p.y = PLAYER_Y
+    p.vy = 0
     tela = 1
     music.stop()
     music.play("scene_music")
